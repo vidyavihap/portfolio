@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PORTFOLIO_CONTENT } from '../../data/portfolio-content';
 
 @Component({
   selector: 'app-footer',
@@ -8,5 +9,5 @@ import { Component } from '@angular/core';
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
-
+  readonly content = PORTFOLIO_CONTENT;
 }

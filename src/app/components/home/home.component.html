@@ -1,12 +1,83 @@
-<div class="grid grid-cols-1 gap-6">
-    <div class="col-start-1 col-span-2">
-        <div class="card">
-            <img class="bg-img" src="assets/pic.png" alt="">
-        </div>
+<main>
+  @switch (page) {
+    @case ('home') {
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ content.profile.heroEyebrow }}</p>
+      <h1>{{ content.profile.firstName }} <span>{{ content.profile.lastName }}</span></h1>
+      <p class="hero-role">{{ content.profile.headline }}</p>
+      <p class="hero-summary">{{ content.profile.summary }}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" [href]="content.profile.links.linkedin" target="_blank" rel="noopener noreferrer">{{ content.actions.viewLinkedIn }}</a>
+        <a class="button button-secondary" [href]="content.profile.links.email">{{ content.actions.email }}</a>
+      </div>
     </div>
-    <div class="col-end-6 col-span-2">
-        <div class="card">
-            About me!!
-        </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait-frame">
+        <img [src]="content.profile.portrait.src" [alt]="content.profile.portrait.alt">
+      </div>
+      <div class="portrait-meta"><span>{{ experienceDuration }}</span><small>{{ content.profile.experienceLabel }}</small></div>
     </div>
-</div>
+  </section>
+    }
+    @case ('about') {
+  <section class="section" [id]="content.about.id">
+    <div class="section-heading"><p class="eyebrow">{{ content.about.eyebrow }}</p><h2>{{ content.about.heading }}</h2></div>
+    <div class="about-grid">
+      @for (paragraph of content.about.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }
+    </div>
+  </section>
+    }
+    @case ('expertise') {
+  <section class="section section-tinted" [id]="content.expertise.id">
+    <div class="section-heading"><p class="eyebrow">{{ content.expertise.eyebrow }}</p><h2>{{ content.expertise.heading }}</h2></div>
+    <div class="skills-grid">
+      @for (group of content.expertise.groups; track group.label) {
+        <article class="skill-card">
+          <h3>{{ group.label }}</h3>
+          <div class="skill-list">
+            @for (item of group.items; track item) { <span>{{ item }}</span> }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+    }
+    @case ('experience') {
+  <section class="section" [id]="content.experience.id">
+    <div class="section-heading"><p class="eyebrow">{{ content.experience.eyebrow }}</p><h2>{{ content.experience.heading }}</h2></div>
+    <div class="timeline">
+      @for (job of content.experience.roles; track job.company + job.period) {
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-heading">
+              <div><h3>{{ job.role }}</h3><p class="company">{{ job.company }}</p></div>
+              <div class="timeline-meta"><span>{{ job.period }}</span></div>
+            </div>
+            <ul>@for (highlight of job.highlights; track highlight) { <li>{{ highlight }}</li> }</ul>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+    }
+    @case ('education') {
+  <section class="section" [id]="content.education.id">
+    <div class="section-heading"><p class="eyebrow">{{ content.education.eyebrow }}</p><h2>{{ content.education.heading }}</h2></div>
+    <div class="education-grid">
+      @for (entry of content.education.entries; track entry.institution) {
+        <article><p class="degree">{{ entry.degree }}</p><h3>{{ entry.field }}</h3><p>{{ entry.institution }}</p><small>{{ entry.period }}</small></article>
+      }
+    </div>
+  </section>
+    }
+    @case ('recommendations') {
+  <section class="section recommendation" [id]="content.recommendations.id">
+    <div><p class="eyebrow">{{ content.recommendations.eyebrow }}</p><h2>{{ content.recommendations.heading }}</h2><p>{{ content.recommendations.description }}</p></div>
+    <a class="button button-light" [href]="content.profile.links.recommendations" target="_blank" rel="noopener noreferrer">{{ content.actions.recommendations }}</a>
+  </section>
+    }
+  }
+</main>

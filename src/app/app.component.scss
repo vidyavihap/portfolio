@@ -1,11 +1,1 @@
-.wrapper {
-    display: flex;
-    min-height: 90vh;
-  }
-  
-  .content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-  }
+:host { display:block;min-width:320px; }.wrapper { width:100%;overflow:hidden;background:#fff; }.content { width:100%; }

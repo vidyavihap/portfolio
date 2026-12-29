@@ -1,4 +1,9 @@
-<div class="bg-purple-60">
-    <p>footer works!</p>    
-</div>
+<footer class="footer">
+  <div><strong>{{ content.profile.fullName }}</strong><span>{{ content.footer.subtitle }}</span></div>
+  <div class="footer-links">
+    @for (link of content.footer.links; track link.label) {
+      <a [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener noreferrer' : null">{{ link.label }}</a>
+    }
+  </div>
+</footer>
 

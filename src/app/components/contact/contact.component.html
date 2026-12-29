@@ -1,0 +1,62 @@
+<section class="contact-section" [id]="content.id">
+  <div class="contact-inner">
+    <div class="contact-copy">
+      <p class="eyebrow">{{ content.eyebrow }}</p>
+      <h2>{{ content.heading }}</h2>
+      <p>{{ content.description }}</p>
+      <div class="contact-links">
+        <a [href]="emailUrl">{{ content.links.email }}</a>
+        <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">{{ content.links.linkedin }}</a>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-row">
+        <label>
+          <span>{{ content.fields.name }}</span>
+          <input formControlName="name" autocomplete="name" maxlength="100" required (input)="clearStatus()">
+          @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+            <small>{{ content.validation.required }}</small>
+          }
+        </label>
+        <label>
+          <span>{{ content.fields.email }}</span>
+          <input formControlName="email" type="email" autocomplete="email" maxlength="254" required (input)="clearStatus()">
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small>{{ form.controls.email.hasError('required') ? content.validation.required : content.validation.invalidEmail }}</small>
+          }
+        </label>
+      </div>
+
+      <label>
+        <span>{{ content.fields.subject }}</span>
+        <input formControlName="subject" maxlength="120" required (input)="clearStatus()">
+        @if (form.controls.subject.touched && form.controls.subject.hasError('required')) {
+          <small>{{ content.validation.required }}</small>
+        }
+      </label>
+
+      <label>
+        <span>{{ content.fields.message }}</span>
+        <textarea formControlName="message" rows="5" minlength="10" maxlength="4000" required (input)="clearStatus()"></textarea>
+        @if (form.controls.message.touched && form.controls.message.invalid) {
+          <small>{{ form.controls.message.hasError('required') ? content.validation.required : content.validation.messageTooShort }}</small>
+        }
+      </label>
+
+      <label class="honeypot" aria-hidden="true">
+        <span>{{ content.fields.website }}</span>
+        <input formControlName="website" tabindex="-1" autocomplete="off">
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid || status === 'sending'">
+          {{ status === 'sending' ? content.sendingLabel : content.submitLabel }}
+        </button>
+        @if (status !== 'idle') {
+          <p class="form-status" [class.form-error]="status === 'error'" [attr.role]="status === 'error' ? 'alert' : 'status'" aria-live="polite">{{ statusMessage }}</p>
+        }
+      </div>
+    </form>
+  </div>
+</section>
