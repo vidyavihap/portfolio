@@ -1,3 +1,3 @@
 export const environment = {
-  contactApiUrl: '/api/contact'
+  contactApiUrl: 'https://vidyavihap-portfolio-api.onrender.com/api/contact'
 };
